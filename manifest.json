@@ -1,0 +1,1 @@
+{"manifest_version":3,"name":"常备 · 淘宝补货助手","version":"0.1.0","permissions":["activeTab","scripting","storage"],"action":{"default_popup":"index.html"}}
