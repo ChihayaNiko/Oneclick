@@ -1,19 +1,30 @@
 {
   "name": "oneclick",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   },
   "scripts": {
     "build": "tsc",
     "test": "npm run build && node --test tests/*.test.cjs",
     "check": "npm test && node --check app.js && node --check logic.js && prettier --check src tests app.js logic.js index.html",
-    "test:browser": "node tests/browser.cjs"
+    "test:browser": "node tests/browser.cjs",
+    "start": "node server/main.mts",
+    "typecheck": "tsc -p server",
+    "test:family": "node --test server/family.test.mts",
+    "invite": "node server/admin.mts invite"
   },
   "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
     "playwright-core": "^1.66.1",
     "prettier": "3.7.4",
     "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "openid-client": "^6.9.1",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
   }
 }

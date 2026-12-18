@@ -499,3 +499,21 @@ if (db)
     render();
   });
 else render();
+
+$("#share").onclick = () => {
+  const items = selected().map((g) => ({
+    name: (g.name + (g.sku ? " · " + g.sku : "")).slice(0, 160),
+    qty: g.quantity || 1,
+  }));
+  if (!items.length || items.length > 50) return show("请勾选 1–50 件商品");
+  const a = el("a", "");
+  a.download = "oneclick-share.json";
+  a.href = URL.createObjectURL(
+    new Blob([JSON.stringify({ batch: crypto.randomUUID(), items })], {
+      type: "application/json",
+    }),
+  );
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  show("已导出商品名称、规格和建议件数。请在家庭清单中核对后共享。");
+};

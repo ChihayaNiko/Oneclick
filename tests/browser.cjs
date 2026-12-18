@@ -50,6 +50,13 @@ async function run() {
       state: "attached",
     });
     assert.match(await p.innerText("main"), /估余 8瓶/);
+    const download = p.waitForEvent("download");
+    await p.click("#share");
+    const summary = JSON.parse(
+      fs.readFileSync(await (await download).path(), "utf8"),
+    );
+    assert.deepEqual(Object.keys(summary.items[0]).sort(), ["name", "qty"]);
+    assert.equal(summary.items[0].qty, 1);
     await p.click("#next");
     assert.equal(
       await p.getAttribute("#items a", "href"),

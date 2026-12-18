@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>常备 · 家庭清单</title
+  ><link rel="stylesheet" href="/style.css" />
+  <header><b>◒ 常备</b><small id="mode"></small></header>
+  <p id="status" role="status"></p>
+  <section id="gate" hidden>
+    <h1>一起管好家里的日用品</h1>
+    <p>
+      仅向家庭成员共享你确认的商品名称、件数、预算单价和认领信息。原始订单留在你的设备。本服务保存昵称、角色、登录标识摘要及共享数据。登录会话有效期为
+      7 天。
+    </p>
+    <form id="join">
+      <label>家庭昵称<input name="name" maxlength="24" required /></label
+      ><label>一次性邀请码<input name="code" autocomplete="off" /></label
+      ><button>进入家庭</button>
+    </form>
+    <p id="help"></p>
+  </section>
+  <main hidden>
+    <section class="hero">
+      <nav>
+        <span>本次清单 · 含已购</span><button id="refresh">刷新</button>
+      </nav>
+      <strong id="total"></strong>
+      <p id="budget"></p>
+      <div id="remind"></div>
+    </section>
+    <section>
+      <nav>
+        <h2>家庭采购</h2>
+        <small id="version"></small>
+      </nav>
+      <form id="add">
+        <input
+          name="name"
+          placeholder="商品及规格"
+          maxlength="160"
+          required
+          aria-label="商品及规格"
+        />
+        <div class="split">
+          <label
+            >件数<input
+              name="qty"
+              type="number"
+              min="1"
+              max="10000"
+              value="1"
+              required /></label
+          ><label
+            >单价（元）<input
+              name="price"
+              type="number"
+              min="0"
+              step=".01"
+              placeholder="未知"
+          /></label>
+        </div>
+        <button>加入清单</button>
+      </form>
+      <details>
+        <summary>从常备插件导入</summary>
+        <p>
+          选择插件导出的 JSON，核对后只共享勾选项。每批最多 50
+          项。网络中断后可重新选择同一文件重试。
+        </p>
+        <input id="file" type="file" accept=".json" />
+        <div id="preview"></div>
+        <button id="send" hidden>确认共享</button>
+      </details>
+      <div id="list"></div>
+    </section>
+    <details>
+      <summary>预算与采购偏好</summary>
+      <form id="rules">
+        <label
+          >本次总预算（元，0 为不限）<input
+            name="budget"
+            type="number"
+            min="0"
+            step=".01"
+            required /></label
+        ><label>禁买关键词（逗号分隔）<input name="blocked" /></label
+        ><label
+          ><input
+            name="substitute"
+            type="checkbox"
+          />允许采购员提出替代，不自动更换</label
+        ><label
+          >暂停页面提醒至（含当天）<input name="pause" type="date" /></label
+        ><button>保存规则</button>
+      </form>
+    </details>
+    <details>
+      <summary>家庭成员与邀请</summary>
+      <div id="people"></div>
+      <form id="invite">
+        <select name="role">
+          <option value="member">普通成员</option>
+          <option value="buyer">采购员</option></select
+        ><button>生成一次性邀请码</button>
+        <p id="code"></p>
+      </form>
+    </details>
+    <details>
+      <summary>隐私与账户</summary>
+      <p>
+        退出家庭后，已共享商品会保留并移除你的成员关联。管理员删除家庭将清除全部共享数据。独立备份需由运营者处理。插件本机记录和托管登录账户不受影响。
+      </p>
+      <button id="export">导出共享数据</button
+      ><button id="logout">退出登录</button
+      ><button id="delete" class="danger"></button>
+    </details>
+  </main>
+  <script src="/family.js"></script>
+</html>
