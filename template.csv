@@ -1,0 +1,4 @@
+account,orderId,lineId,id,name,quantity,date,status,url,sku
+demo,0001,01,123,矿泉水550ml×24瓶,1,2026-11-01,completed,https://item.taobao.com/item.htm?id=123,water24
+demo,0002,02,123,矿泉水550ml×24瓶,1,2026-11-13,completed,https://item.taobao.com/item.htm?id=123,water24
+demo,0003,03,123,矿泉水550ml×24瓶,1,2026-11-25,completed,https://item.taobao.com/item.htm?id=123,water24

@@ -50,13 +50,7 @@ function mergePurchases(
   today: number,
 ) {
   const rows = saved.slice();
-  const key = (r: Purchase) =>
-    JSON.stringify([
-      r.account ?? "local",
-      r.orderId,
-      r.lineId ?? null,
-      r.lineId ? null : r.id,
-    ]);
+  const key = orderKey;
   const seen = new Set(saved.filter((r) => r.orderId).map(key));
   let skipped = 0;
   for (const r of incoming) {

@@ -5,7 +5,8 @@
   }
   body {
     margin: auto;
-    width: 420px;
+    width: 440px;
+    max-width: 100%;
     background: #f6f6ef;
     color: #183e34;
     font:
@@ -117,6 +118,70 @@
     margin: 3px 0;
     padding: 6px;
   }
+
+  select,
+  input:not([type="checkbox"]) {
+    width: 100%;
+    height: 34px;
+    border: 1px solid #ccd7cd;
+    border-radius: 6px;
+    padding: 5px;
+    background: white;
+    color: inherit;
+  }
+  label {
+    display: block;
+    font-size: 12px;
+    margin: 6px 0;
+  }
+  details {
+    padding: 5px 0;
+  }
+  summary {
+    font-weight: 600;
+    color: #217260;
+  }
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  article {
+    align-items: flex-start;
+  }
+  article input[type="checkbox"] {
+    flex: none;
+  }
+  dialog {
+    max-height: 88vh;
+    width: 410px;
+  }
+  #mapping {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 10px;
+  }
+  #review {
+    max-height: 190px;
+    overflow: auto;
+    overflow-wrap: anywhere;
+  }
+  #review p {
+    margin: 4px 0;
+  }
+  #items a {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+  #items input {
+    width: 75px;
+  }
+  #msg {
+    overflow-wrap: anywhere;
+  }
+  #msg:empty {
+    display: none;
+  }
 </style>
 <header>◒ 常备 <small id="mode"></small></header>
 <section>
@@ -124,6 +189,26 @@
   <button class="main" id="read">读取当前订单页</button>
 </section>
 <header><small>按预计复购时间排序</small><button id="toggle"></button></header>
+<nav>
+  <button id="import">导入 CSV</button
+  ><a href="template.csv" download>下载模板</a
+  ><a href="index.html" target="_blank">独立窗口 ↗</a>
+</nav>
+<dialog id="csv">
+  <h3>导入购买历史</h3>
+  <p>
+    仅在本机处理 UTF-8
+    文件。请使用稳定的账户别名和子订单号。规格编号可选。历史记录不会增加现货。
+  </p>
+  <input type="file" id="file" accept=".csv,text/csv" />
+  <div id="mapping"></div>
+  <p id="summary"></p>
+  <div id="review"></div>
+  <nav>
+    <button id="cancel">取消</button
+    ><button class="main" id="commit" disabled>导入有效行</button>
+  </nav>
+</dialog>
 <details>
   <summary>手动补录购买记录</summary>
   <form id="manual">
@@ -140,8 +225,9 @@
 <div id="msg"></div>
 <main></main>
 <p>
-  按同一商品最近 5
-  次购买间隔的中位数估算。两次购买仅供参考，未区分规格、件数或实际库存。
+  按最近 5 次购买间隔中位数估算。盘点并提供日耗后，按配送 2 天、安全库存 2
+  天、目标覆盖 14
+  天计算。默认在途按时到，请核对配送日期。低置信度和待确认规格不自动勾选。
 </p>
 <details>
   <summary>如何读取淘宝／天猫订单</summary>
@@ -154,12 +240,12 @@
 <footer>
   <span id="selected"></span><button class="main" id="next"></button>
 </footer>
-<dialog>
+<dialog id="basket">
   <h3 id="title"></h3>
   <div id="items"></div>
   <p id="note"></p>
   <button id="close">返回</button
-  ><button id="buy" class="main">一键模拟下单</button>
+  ><button id="buy" class="main">登记已买</button>
 </dialog>
 <script src="orders.js"></script>
 <script src="logic.js"></script>

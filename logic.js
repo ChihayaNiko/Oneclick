@@ -1,9 +1,12 @@
 function forecast(rows, today) {
   const groups = new Map();
   for (const r of rows) {
-    if (r.day > today) continue;
-    if (!groups.has(r.id)) groups.set(r.id, { ...r, days: new Set() });
-    if (r.day <= today) groups.get(r.id).days.add(r.day);
+    if (r.day > today || (r.status && r.status !== "completed")) continue;
+    const key = productKey(r);
+    if (!groups.has(key))
+      groups.set(key, { ...r, key, days: new Set(), names: new Set() });
+    groups.get(key).names.add(r.name);
+    if (r.day <= today) groups.get(key).days.add(r.day);
   }
   return [...groups.values()]
     .map((g) => {
