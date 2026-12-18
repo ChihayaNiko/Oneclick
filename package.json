@@ -1,0 +1,17 @@
+{
+  "name": "oneclick",
+  "private": true,
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node --test tests/*.test.cjs",
+    "check": "npm test && node --check app.js && node --check logic.js && prettier --check src tests app.js logic.js index.html"
+  },
+  "devDependencies": {
+    "prettier": "3.7.4",
+    "typescript": "5.9.3"
+  }
+}

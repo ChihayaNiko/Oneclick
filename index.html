@@ -1,13 +1,166 @@
-<!doctype html><meta charset=utf-8><title>常备</title>
+<!doctype html><meta charset="utf-8" /><title>常备</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;width:420px;background:#f6f6ef;color:#183e34;font:14px/1.6 "Microsoft Yahei",sans-serif;padding:20px}header,section,article,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}header{font-size:20px;font-weight:bold}small,p{font-size:12px;color:#65766e}section{background:#144b40;color:white;padding:18px;border-radius:18px;margin:16px 0}strong{font-size:32px;color:#dafa98}button,a{font:inherit;cursor:pointer;border:0;background:none;color:#217260;padding:6px;text-decoration:none}button.main{background:#dafa98;color:#123e32;border-radius:10px;padding:10px 14px;font-weight:bold}article{padding:14px 12px;margin:8px 0;border-radius:14px;background:white}article div{flex:1;min-width:0}b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}input{accent-color:#17634e;width:17px;height:17px}em{font-style:normal;color:#bd5626;font-size:12px}footer{padding:12px;background:#144b40;color:white;border-radius:14px;position:sticky;bottom:6px}button:disabled{opacity:.55}dialog{border:none;border-radius:16px;width:360px;color:inherit}dialog::backdrop{background:#1237}#msg{color:#ac501c}summary{cursor:pointer}
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: auto;
+    width: 420px;
+    background: #f6f6ef;
+    color: #183e34;
+    font:
+      14px/1.6 "Microsoft Yahei",
+      sans-serif;
+    padding: 20px;
+  }
+  header,
+  section,
+  article,
+  footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  header {
+    font-size: 20px;
+    font-weight: bold;
+  }
+  small,
+  p {
+    font-size: 12px;
+    color: #65766e;
+  }
+  section {
+    background: #144b40;
+    color: white;
+    padding: 18px;
+    border-radius: 18px;
+    margin: 16px 0;
+  }
+  strong {
+    font-size: 32px;
+    color: #dafa98;
+  }
+  button,
+  a {
+    font: inherit;
+    cursor: pointer;
+    border: 0;
+    background: none;
+    color: #217260;
+    padding: 6px;
+    text-decoration: none;
+  }
+  button.main {
+    background: #dafa98;
+    color: #123e32;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-weight: bold;
+  }
+  article {
+    padding: 14px 12px;
+    margin: 8px 0;
+    border-radius: 14px;
+    background: white;
+  }
+  article div {
+    flex: 1;
+    min-width: 0;
+  }
+  b {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  input {
+    accent-color: #17634e;
+    width: 17px;
+    height: 17px;
+  }
+  em {
+    font-style: normal;
+    color: #bd5626;
+    font-size: 12px;
+  }
+  footer {
+    padding: 12px;
+    background: #144b40;
+    color: white;
+    border-radius: 14px;
+    position: sticky;
+    bottom: 6px;
+  }
+  button:disabled {
+    opacity: 0.55;
+  }
+  dialog {
+    border: none;
+    border-radius: 16px;
+    width: 360px;
+    color: inherit;
+  }
+  dialog::backdrop {
+    background: #1237;
+  }
+  #msg {
+    color: #ac501c;
+  }
+  summary {
+    cursor: pointer;
+  }
+  form input {
+    width: 100%;
+    height: 36px;
+    margin: 3px 0;
+    padding: 6px;
+  }
 </style>
 <header>◒ 常备 <small id="mode"></small></header>
-<section><div>未来 7 天建议补货<br><strong id="count"></strong> 款商品</div><button class="main" id="read">读取当前订单页</button></section>
+<section>
+  <div>未来 7 天建议补货<br /><strong id="count"></strong> 款商品</div>
+  <button class="main" id="read">读取当前订单页</button>
+</section>
 <header><small>按预计复购时间排序</small><button id="toggle"></button></header>
-<div id="msg"></div><main></main>
-<p>按同一商品最近 5 次购买间隔的中位数估算。两次购买仅供参考，未区分规格、件数或实际库存。</p>
-<details><summary>如何读取淘宝／天猫订单</summary><p>电脑打开淘宝「已买到的宝贝」，滚动加载订单后点击插件读取。每页分别读取，按商品和日期合并。请核对退款、取消和漏读记录。数据仅存本机，切换账号前请清空。</p><button id="clear">清空本机记录</button></details><br>
-<footer><span id="selected"></span><button class="main" id="next"></button></footer>
-<dialog><h3 id="title"></h3><div id="items"></div><p id="note"></p><button id="close">返回</button><button id="buy" class="main">一键模拟下单</button></dialog>
-<script src="logic.js"></script><script src="app.js"></script>
+<details>
+  <summary>手动补录购买记录</summary>
+  <form id="manual">
+    <input required name="name" placeholder="商品名称" maxlength="120" /><input
+      required
+      name="link"
+      type="url"
+      placeholder="淘宝或天猫商品详情页完整链接"
+    /><input required name="date" type="date" aria-label="购买日期" /><button>
+      保存到本机
+    </button>
+  </form>
+</details>
+<div id="msg"></div>
+<main></main>
+<p>
+  按同一商品最近 5
+  次购买间隔的中位数估算。两次购买仅供参考，未区分规格、件数或实际库存。
+</p>
+<details>
+  <summary>如何读取淘宝／天猫订单</summary>
+  <p>
+    电脑打开淘宝「已买到的宝贝」，滚动加载订单后点击插件读取。每页分别读取，按订单号和商品去重，同一订单内同款多规格仅计一次。缺少订单号的记录请手动补录，手动记录不会和页面自动去重。请核对退款、取消和漏读记录。数据仅存本机，切换账号前请清空。
+  </p>
+  <button id="clear">清空本机记录</button>
+</details>
+<br />
+<footer>
+  <span id="selected"></span><button class="main" id="next"></button>
+</footer>
+<dialog>
+  <h3 id="title"></h3>
+  <div id="items"></div>
+  <p id="note"></p>
+  <button id="close">返回</button
+  ><button id="buy" class="main">一键模拟下单</button>
+</dialog>
+<script src="orders.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
